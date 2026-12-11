@@ -254,7 +254,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
     <ul>
       <li><a href="#sobe">Собе</a></li>
       <li><a href="#cene">Цене</a></li>
-      <li><a href="#radionice">Радионице</a></li>
+      <li><a href="#grupe">Групе</a></li>
       <li><a href="#galerija">Галерија</a></li>
       <li><a href="#kontakt">Контакт</a></li>
     </ul>
@@ -268,7 +268,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
     <div class="hero-text">
       <span class="eyebrow">Ресавска 35 · Врачар · Београд</span>
       <h1>Простор у коме се <em>добро ради</em> са људима</h1>
-      <p>Три уређене собе за психотерапију, саветовање, супервизије и радионице. Закуп на сат или фиксни месечни термин, у мирном делу центра града.</p>
+      <p>Три уређене собе за психотерапију, саветовање, супервизије и групни рад. Закуп на сат или стални недељни термин, у мирном делу центра града.</p>
       <div class="hero-cta">
         <a class="btn btn-gold" href="#cene">Погледајте цене</a>
         <a class="btn btn-ghost" href="#sobe">Упознајте собе</a>
@@ -333,7 +333,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
         <div class="tags"><span>1 на 1</span><span>софа и фотеља</span><span>клима</span><span>додатно осветљење</span></div>
         <div class="room-price">
           <div>На сат<strong>од 600 RSD</strong></div>
-          <div>Месечно, 1 блок<strong>од 12.700 RSD</strong></div>
+          <div>Стални термин, месечно<strong>од 12.700 RSD</strong></div>
         </div>
       </div>
     </article>
@@ -350,7 +350,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
         <div class="tags"><span>1 на 1</span><span>две фотеље</span><span>клима</span></div>
         <div class="room-price">
           <div>На сат<strong>од 600 RSD</strong></div>
-          <div>Месечно, 1 блок<strong>од 12.700 RSD</strong></div>
+          <div>Стални термин, месечно<strong>од 12.700 RSD</strong></div>
         </div>
       </div>
     </article>
@@ -367,7 +367,8 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
         <div class="tags"><span>парови и породице</span><span>групе</span><span>TV и HDMI</span><span>клима</span></div>
         <div class="room-price">
           <div>На сат<strong>од 600 RSD</strong></div>
-          <div>Месечно, 1 блок<strong>од 15.200 RSD</strong></div>
+          <div>Стални термин, месечно<strong>од 15.200 RSD</strong></div>
+          <div>Групе<strong>по договору</strong></div>
         </div>
       </div>
     </article>
@@ -383,18 +384,19 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
     <div class="price-grid">
       <div class="card">
         <h3>Појединачни закуп</h3>
-        <p class="sub">На сат, за повремени рад</p>
+        <p class="sub">За повремени рад, без обавезе</p>
         <div class="rows">
           <div><span>Радним данима до 15 ч</span><strong>600 <small>RSD / сат</small></strong></div>
-          <div><span>Радним данима после 15 ч</span><strong>1.200 <small>RSD / сат</small></strong></div>
-          <div><span>Викендом</span><strong>1.200 <small>RSD / сат</small></strong></div>
+          <div><span>Радним данима после 15 ч</span><strong>1.200 <small>RSD / термин до 1,5 ч</small></strong></div>
+          <div><span>Викендом</span><strong>1.200 <small>RSD / термин до 1,5 ч</small></strong></div>
         </div>
-        <div class="note"><b>Радионице, целодневни и викенд закуп</b> договарамо појединачно. Пошаљите упит са датумом и бројем учесника.</div>
+        <div class="note"><b>Како се рачуна термин.</b> После 15 ч и викендом један термин траје до 1,5 сата. Ако се рад продужи 15 минута или више, рачуна се нови термин. Термин који почне пре 15 ч, а заврши се после 15 ч, рачуна се по цени после 15 ч.</div>
+        <div class="note"><b>Студенти психотерапије</b> имају повољнију цену. <b>Групе и радионице</b> договарамо појединачно.</div>
       </div>
 
       <div class="card">
         <h3>Фиксни месечни закуп</h3>
-        <p class="sub">Исти термин сваке недеље. Цена је за један блок, односно један дан у недељи.</p>
+        <p class="sub">Исти термин сваке недеље, радним данима. Један блок је један дан у недељи у изабраном термину. Цене важе за индивидуални рад и рад са паровима.</p>
         <div class="tabs" role="tablist" aria-label="Избор собе">
           <button role="tab" id="tab-mala" aria-selected="true" aria-controls="tbl">Мале собе (01 и 02)</button>
           <button role="tab" id="tab-velika" aria-selected="false" aria-controls="tbl">Велика соба (03)</button>
@@ -404,6 +406,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
           <tbody id="tbody"></tbody>
         </table>
         <div class="note"><b>Више дана недељно?</b> Цена по блоку остаје иста, а месечни закуп се рачуна према броју блокова. На пример: понедељак, уторак и среда су 3 блока месечно.</div>
+        <div class="note"><b>Групе и викенд термини</b> нису у овом ценовнику. Цену договарамо према броју учесника, дану и трајању.</div>
       </div>
     </div>
 
@@ -421,7 +424,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
             <input type="radio" name="slot" id="s2" value="1"><label for="s2">15-20 ч</label>
             <input type="radio" name="slot" id="s3" value="2"><label for="s3">10-20 ч</label>
           </div></fieldset></div>
-        <div class="field"><fieldset><legend>Број дана у недељи</legend>
+        <div class="field"><fieldset><legend>Број радних дана у недељи</legend>
           <div class="chips">
             <input type="radio" name="days" id="d1" value="1" checked><label for="d1">1</label>
             <input type="radio" name="days" id="d2" value="2"><label for="d2">2</label>
@@ -438,32 +441,33 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
     </div>
 
     <div class="rules">
-      <div><span class="n">01</span><p>Минимални период месечног закупа је 3 месеца.</p></div>
-      <div><span class="n">02</span><p>Плаћање је месечно и фиксно.</p></div>
-      <div><span class="n">03</span><p>Неискоришћени термини се не преносе.</p></div>
-      <div><span class="n">04</span><p>Замена термина је могућа уз претходни договор и ако је соба слободна.</p></div>
+      <div><span class="n">01</span><p>Минимални период сталног закупа је 3 месеца.</p></div>
+      <div><span class="n">02</span><p>Плаћа се једном месечно: стални термин фиксно, закуп на сат према одржаним терминима.</p></div>
+      <div><span class="n">03</span><p>Термин на сат се бесплатно отказује најкасније 24 сата раније. Касније отказивање се наплаћује у целости.</p></div>
+      <div><span class="n">04</span><p>Неискоришћени стални термини се не преносе. Замена је могућа уз договор, ако је соба слободна.</p></div>
     </div>
   </div>
 </section>
 
-<section id="radionice">
+<section id="grupe">
   <div class="wrap ws-grid">
     <div class="ws-img">
       <img data-img="velika-b" alt="Велика соба припремљена за групни рад">
       <span class="cap">Велика соба, поставка за групу</span>
     </div>
     <div>
-      <span class="eyebrow">Радионице и групе</span>
-      <h2 style="margin:18px 0 18px">Место за вашу <em>следећу радионицу</em></h2>
-      <p class="lead">Велика соба се лако преуређује: круг столица за групни процес, ред за предавање или две фотеље за демонстрацију пред групом.</p>
+      <span class="eyebrow">Групе и радионице</span>
+      <h2 style="margin:18px 0 18px">Простор за <em>групни рад</em></h2>
+      <p class="lead">Велика соба се лако преуређује: круг столица за групни процес, ред за предавање или две фотеље за демонстрацију пред групом. За сталне недељне групе и једнодневне радионице цену договарамо појединачно, према броју учесника, дану и трајању.</p>
       <ul class="check">
         <li>Телевизор са HDMI прикључком за презентације</li>
         <li>Брз интернет за хибридне и онлајн учеснике</li>
         <li>Кухиња за паузе и кафу</li>
         <li>Пријатно светло за фотографисање и снимање</li>
-        <li>Целодневни и викенд термини по договору</li>
+        <li>Сталне недељне групе, целодневни и викенд термини по договору</li>
       </ul>
-      <a class="btn btn-dark" href="#kontakt">Пошаљите упит за радионицу</a>
+      <p style="font-size:.92rem;color:var(--stone);margin:-14px 0 24px">У упиту наведите број учесника, дан, време и колико траје један сусрет.</p>
+      <a class="btn btn-dark" href="#kontakt">Пошаљите упит за групу</a>
     </div>
   </div>
 </section>
@@ -489,6 +493,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
       <div class="step"><div class="n">3</div><h4>Избор термина</h4><p>Договарамо појединачне сате или стални недељни блок.</p></div>
       <div class="step"><div class="n">4</div><h4>Почињете са радом</h4><p>Добијате приступ простору и правила кућног реда.</p></div>
     </div>
+    <p class="lead" style="margin-top:40px;font-size:.98rem"><b style="font-weight:500">Кућни ред укратко:</b> без јаких мириса и без музике која се чује у другим собама. Соба се после рада оставља онако како је затечена, да би следећи колега одмах могао да почне.</p>
   </div>
 </section>
 
@@ -515,7 +520,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
       <div>
         <span class="eyebrow">У сарадњи са</span>
         <h3>upoznajsebe</h3>
-        <p>Простор МИР ради у сарадњи са upoznajsebe, психотерапијском праксом која се бави радом са унутрашњим дететом и породичним обрасцима. Простор је уређен из искуства рада са клијентима, па су у њему ствари које терапеуту заиста требају.</p>
+        <p>Простор МИР ради у сарадњи са upoznajsebe, психотерапијском праксом која се бави радом са унутрашњим дететом и породичним обрасцима. Простор је уређен из искуства рада са клијентима, па су у њему ствари које су терапеуту заиста потребне.</p>
         <p class="p-handle"><a href="https://upoznajsebe.com" target="_blank" rel="noopener">upoznajsebe.com</a> · <a href="https://www.instagram.com/upoznajsebe_psihoterapija/" target="_blank" rel="noopener">@upoznajsebe_psihoterapija</a>, више од 11.000 пратилаца</p>
       </div>
       <a class="btn btn-dark" href="https://upoznajsebe.com" target="_blank" rel="noopener">Посетите upoznajsebe.com</a>
@@ -532,7 +537,7 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
       <div class="c-info">
         <div><div class="k">Адреса</div><div class="v">Ресавска 35, Врачар, Београд</div></div>
         <div><div class="k">Телефон</div><div class="v" id="c-phone"></div></div>
-        <div><div class="k">Емаил</div><div class="v" id="c-email"></div></div>
+        <div><div class="k">Имејл</div><div class="v" id="c-email"></div></div>
       </div>
     </div>
     <div>
@@ -542,16 +547,16 @@ document.addEventListener("DOMContentLoaded",()=>{document.querySelectorAll("[da
           <div><label for="f-prof">Занимање</label><input type="text" id="f-prof" placeholder="нпр. психотерапеут"></div>
         </div>
         <div class="two">
-          <div><label for="f-mail">Емаил</label><input type="email" id="f-mail" required></div>
+          <div><label for="f-mail">Имејл</label><input type="email" id="f-mail" required></div>
           <div><label for="f-tel">Телефон</label><input type="tel" id="f-tel"></div>
         </div>
         <div class="two">
           <div><label for="f-room">Соба</label>
-            <select id="f-room"><option>Мала соба</option><option>Велика соба</option><option>Радионица / група</option><option>Нисам сигуран/на</option></select></div>
+            <select id="f-room"><option>Мала соба</option><option>Велика соба</option><option>Група / радионица</option><option>Нисам сигуран/сигурна</option></select></div>
           <div><label for="f-type">Врста закупа</label>
-            <select id="f-type"><option>Фиксни месечни термин</option><option>На сат, повремено</option><option>Целодневни / викенд</option><option>Разгледање</option></select></div>
+            <select id="f-type"><option>Фиксни месечни термин</option><option>На сат, повремено</option><option>Стална група</option><option>Целодневни / викенд</option><option>Разгледање</option></select></div>
         </div>
-        <div><label for="f-msg">Порука</label><textarea id="f-msg" placeholder="Жељени дани и термини, број особа, датум радионице..."></textarea></div>
+        <div><label for="f-msg">Порука</label><textarea id="f-msg" placeholder="Жељени дани и термини. За групу: број учесника и трајање сусрета."></textarea></div>
         <div><button class="btn btn-gold" type="submit" id="f-submit">Пошаљите упит</button></div>
         <div class="form-msg" id="form-msg" role="status"></div>
       </form>
@@ -619,7 +624,7 @@ function calc(){
   const m = monthly(room, slot, days);
   document.getElementById("calc-month").textContent = fmt(m);
   document.getElementById("calc-note").textContent =
-    `${days} ${days===1?"blok":"bloka"} nedeljno, ${SLOTS[slot]}. Minimalni period zakupa je 3 meseca, ukupno ${fmt(m*3)}.`;
+    `${days} ${days===1?"blok":(days<5?"bloka":"blokova")} nedeljno, ${SLOTS[slot]}. Minimalni period zakupa je 3 meseca, ukupno ${fmt(m*3)}.`;
 }
 document.querySelectorAll(".calc input").forEach(i=>i.addEventListener("change",calc));
 calc();
@@ -642,12 +647,12 @@ document.getElementById("inq").addEventListener("submit", async e=>{
   const box = document.getElementById("form-msg");
   const btn = document.getElementById("f-submit");
   if(!v("f-name") || !v("f-mail")){
-    box.textContent = "Upišite ime i email kako bismo mogli da vam odgovorimo.";
+    box.textContent = "Upišite ime i imejl kako bismo mogli da vam odgovorimo.";
     box.classList.add("show"); return;
   }
   const data = {
     "Ime i prezime": v("f-name"), "Zanimanje": v("f-prof") || "-",
-    "email": v("f-mail"), "Telefon": v("f-tel") || "-",
+    "Imejl": v("f-mail"), "_replyto": v("f-mail"), "Telefon": v("f-tel") || "-",
     "Soba": v("f-room"), "Vrsta zakupa": v("f-type"), "Poruka": v("f-msg") || "-",
     "_subject": "Упит за Простор МИР: " + v("f-name")
   };
@@ -665,7 +670,7 @@ document.getElementById("inq").addEventListener("submit", async e=>{
       return;
     }catch(err){ btn.disabled = false; btn.textContent = "Pošaljite upit"; }
   }
-  const text = `Upit za Prostor MIR\n\nIme: ${data["Ime i prezime"]}\nZanimanje: ${data["Zanimanje"]}\nEmail: ${data.email}\nTelefon: ${data["Telefon"]}\nSoba: ${data["Soba"]}\nVrsta zakupa: ${data["Vrsta zakupa"]}\n\n${data["Poruka"]}`;
+  const text = `Upit za Prostor MIR\n\nIme: ${data["Ime i prezime"]}\nZanimanje: ${data["Zanimanje"]}\nImejl: ${data["Imejl"]}\nTelefon: ${data["Telefon"]}\nSoba: ${data["Soba"]}\nVrsta zakupa: ${data["Vrsta zakupa"]}\n\n${data["Poruka"]}`;
   box.innerHTML = `Upit trenutno nije mogao da se pošalje automatski. Pošaljite ga mejlom na ${CONFIG.email} ili pozovite ${CONFIG.phone}.<pre>${text.replace(/</g,"&lt;")}</pre><div class="acts"><a class="btn btn-gold" href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Upit za Prostor MIR")}&body=${encodeURIComponent(text)}">Otvori u mejlu</a><button type="button" class="btn btn-ghost" id="copy">Kopiraj upit</button></div>`;
   box.classList.add("show");
   document.getElementById("copy").addEventListener("click", async ev=>{
