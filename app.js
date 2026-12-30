@@ -61,7 +61,7 @@ async function act(t,f,keep){if(busy)return false;const pre=JSON.parse(JSON.stri
   if(ok){undo=s;undoV=S.v;undoT=t;draw();if(keep)keep();toast(t,1)}else if(keep&&dlg.open)dlg.close();return ok}
 // kolega: svaku radnju proverava i izvršava baza
 async function radi(t,f,a){if(busy)return;wait(true);try{primi(await rpc(f,a));if(dlg.open)dlg.close();draw();toast(t)}catch(e){toast(e.message);if(dlg.open)dlg.close();await ucitaj(true)}wait(false)}
-async function link(mail,data){const{error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:BASE,...(data?{data}:{})}});return error?(error.status===429?'Previše zahteva. Sačekaj minut, pa probaj ponovo.':'Mejl nije poslat. Pokušaj ponovo.'):''}
+async function link(mail,data){const{error}=await sb.auth.signInWithOtp({email:mail,options:{emailRedirectTo:BASE+(data?'?poziv=1':''),...(data?{data}:{})}});return error?(error.status===429?'Previše zahteva. Sačekaj minut, pa probaj ponovo.':'Mejl nije poslat. Pokušaj ponovo.'):''}
 const hero=(img,a,b,c)=>`<div class="hero" ${bg(img)}><div class="wrap"><div class="logo">Простор МИР</div><div class="cta"><div><h1>${a}</h1><p style="margin-top:8px">${b}</p></div>${c||''}</div></div></div>`;
 const days=n=>`<div class="x" id="days">${Array.from({length:n},(_,i)=>add(today,i)).map(d=>`<button class="day" data-a="day" data-d="${d}" aria-pressed="${d===day}">${d===today?'danas':DN[D(d).getDay()]}<b>${D(d).getDate()}</b></button>`).join('')}</div>`;
 const pc=t=>(t-9)/12*100;
@@ -165,9 +165,14 @@ function person(){const{w,v}=per,c=C[w],d=S.debt[w],h=hold(w),y=dlg.open?dlg.scr
     +`<button class="wide" style="margin-top:26px" data-a="end" data-w="${w}">Završi saradnju</button>`;
   sheet(`<div class="si"><h2 id="dt">${c.n}</h2><p class="mut" style="margin-top:4px">${PT[c.t]}</p><div class="sw" style="margin:16px 0 20px">${[['pre','Pregled'],['izv','Izveštaj'],['pod','Podaci']].map(x=>`<button style="flex:1" data-a="who1" data-w="${w}" data-v="${x[0]}" aria-pressed="${v===x[0]}">${x[1]}</button>`).join('')}</div>${o}<button class="wide" data-a="x">Zatvori</button></div>`);dlg.scrollTop=y}
 
-const invT=(w,b)=>`Zdravo ${C[w].n},\n\nod sada se sobe u Prostoru MIR zakazuju preko platforme. Tu vidiš slobodne termine, svoj kalendar, uplate i mesečne izveštaje.\n\n${b?b+'\n\n':''}Otvori platformu, upiši ovaj mejl i stiže ti kod za ulaz. Lozinka ti ne treba. Pozivnica važi ${dana(K().invd)}.
+const invT=(w,b)=>`Zdravo ${C[w].n},\n\nod sada se sobe u Prostoru MIR zakazuju preko platforme. Tu vidiš slobodne termine, svoj kalendar, uplate i mesečne izveštaje.\n\n${b?b+'\n\n':''}Najlakše je da je dodaš na telefon kao aplikaciju.
 
-Adresa: ${BASE.replace('https://','')}`;
+U mejlu dalje piše, korak po korak:
+• kako se dodaje na iPhone
+• kako se dodaje na Android
+• prvi ulazak: mejl, kod, pravila i telefon
+
+Pozivnica važi ${dana(K().invd)}.`;
 const pravila=k=>[`Termin na sat se otkazuje besplatno najkasnije ${k.can} sata ranije.`,`Grupa se otkazuje najkasnije ${dana(k.gcan)} ranije, posle toga se novac ne vraća.`,`Rok za uplatu je ${dana(k.due)} od izveštaja. Kad rok prođe, zakazivanje se pauzira, a termini se čuvaju još ${dana(k.grace)}.`,'Ključ izrađuješ o svom trošku i vraćaš ga kad se saradnja završi.','Jaki mirisi i muzika koja se čuje u drugim sobama nisu dozvoljeni.','Na izlasku se gase klima i uređaji.'];
 const exp=w=>C[w].acc==='poz'&&today>add(C[w].inv,K().invd);
 const izlaz='<button class="out" data-a="out">Odjavi se</button>';
@@ -241,7 +246,7 @@ const A={
   inv:e=>{const w=e.w,c=C[w];if(!okm(c.mail)){per={w,v:'pod'};person();return $('#s-c-mail').focus()}sheet(`<div class="si"><h2 id="dt">Pozivnica za: ${c.n}</h2><p class="mut" style="margin:6px 0 14px">Stiže na ${c.mail}</p><div class="how"><p style="white-space:pre-line">${invT(w,'')}</p></div><label class="fl"><span>Dodaj ličnu poruku, ako želiš</span><textarea id="im" rows="3">${c.msg||''}</textarea></label><button class="main wide" style="margin-top:16px" data-a="invok" data-w="${w}">Pošalji pozivnicu</button><button class="wide" data-a="x">Kasnije</button></div>`)},
   invok:async e=>{const w=e.w,m=$('#im').value.replace(/[<>&"'`]/g,'').trim().slice(0,800);
     if(C[w].acc!=='akt'&&!await act(`Pozivnica: ${C[w].n}, ${C[w].mail}`,()=>{Object.assign(C[w],{acc:'poz',inv:today,msg:m})}))return;
-    if(dlg.open)dlg.close();wait(true);const g=await link(C[w].mail,{ime:C[w].n,poruka:m});wait(false);toast(g||`Mejl je poslat: ${C[w].mail}`)},
+    if(dlg.open)dlg.close();wait(true);const g=await link(C[w].mail,{ime:C[w].n,poruka:m,vazi:dana(K().invd)});wait(false);toast(g||`Mejl je poslat: ${C[w].mail}`)},
   rev:e=>{const c=C[e.w];sheet(`<div class="si"><h2 id="dt">Ukini pristup: ${c.n}?</h2><p class="how" style="margin-top:14px">Više ne može da uđe na platformu. Termini, uplate i dugovi ostaju sačuvani kod tebe.</p><button class="main wide" data-a="revok" data-w="${e.w}">Ukini pristup</button><button class="wide" data-a="who1" data-w="${e.w}" data-v="pod">Nazad</button></div>`)},
   revok:e=>act(`Ukinut pristup: ${C[e.w].n}`,()=>{C[e.w].acc='uk'}),
   enter:async()=>{if(!$('#gc').checked)return $('#ge').textContent='Označi da prihvataš pravila.';if(busy)return;wait(true);try{primi(await rpc('mir_udji',{tel:$('#gt').value,prihvatam:true}));draw();scrollTo(0,0)}catch(e){$('#ge').textContent=e.message}wait(false)},
@@ -252,7 +257,7 @@ const A={
     if(/^https?:/i.test(v)){try{const u=new URL(v).searchParams,h=u.get('token')||u.get('token_hash');if(h)q={token_hash:h,type:u.get('type')||'email'}}catch{}}
     if(!q.token_hash&&t.length<6||busy)return $('#kod').focus();wait(true);const{error}=await sb.auth.verifyOtp(q);wait(false);if(error){greska='Kod nije ispravan ili je istekao.';draw()}},
   apl:async()=>{if(ponuda){const p=ponuda;ponuda=null;p.prompt();const x=await p.userChoice.catch(()=>null);if(x?.outcome==='accepted')pam.s('apl',1);return draw()}
-    sheet(`<div class="si"><div class="wn"><img src="ikona-192.png" alt="" width="72" height="72" style="border-radius:18px"><div><h2 id="dt">Dodaj na telefon</h2><p class="mut">Traje pola minuta</p></div></div><ol class="stps">${(ios?[['Dodirni Podeli','Kvadratić sa strelicom nagore, na dnu Safarija ili gore pored adrese.'],['Izaberi „Dodaj na početni ekran"','Na engleskom: Add to Home Screen. Skroluj malo ako ne vidiš.'],['Dodirni Dodaj','Ikonica Простор МИР je na telefonu.'],['Otvori je i prijavi se jednom','Upiši mejl, pa prepiši kod koji ti stigne. Posle toga ostaješ prijavljen.']]:[['Dodirni tri tačke','Gore desno u Chrome-u.'],['Izaberi „Dodaj na početni ekran"','Može da piše i Instaliraj aplikaciju, Install app ili Add to Home screen.'],['Potvrdi','Ikonica Простор МИР je na telefonu.']]).map(x=>`<li><b>${x[0]}</b><span class="mut">${x[1]}</span></li>`).join('')}</ol><button class="main wide" data-a="x">U redu</button></div>`)},
+    sheet(`<div class="si"><div class="wn"><img src="ikona-192.png" alt="" width="72" height="72" style="border-radius:18px"><div><h2 id="dt">Dodaj na telefon</h2><p class="mut">Traje pola minuta</p></div></div><ol class="stps">${(ios?[['Dodirni Podeli','Kvadratić sa strelicom nagore, u Safariju. Na nekim telefonima je iza tri tačke.'],['Izaberi „Dodaj na početni ekran"','Na engleskom: Add to Home Screen. Skroluj malo ako ne vidiš.'],['Dodirni Dodaj','Ikonica Простор МИР je na telefonu.'],['Otvori je i prijavi se jednom','Upiši mejl, pa prepiši kod koji ti stigne. Posle toga ostaješ prijavljen.']]:[['Dodirni tri tačke','Gore desno u Chrome-u.'],['Izaberi „Dodaj na početni ekran"','Može da piše i Instaliraj aplikaciju, Install app ili Add to Home screen.'],['Potvrdi','Ikonica Простор МИР je na telefonu.']]).map(x=>`<li><b>${x[0]}</b><span class="mut">${x[1]}</span></li>`).join('')}</ol><button class="main wide" data-a="x">U redu</button></div>`)},
   nesad:()=>{pam.s('apl',1);draw()},
   tgc:e=>act(`${C[e.w].n}, ${{rule:'pravilnik',dep:'depozit',key:'ključ'}[e.k]}: ${C[e.w][e.k]?'ne':'da'}`,()=>{C[e.w][e.k]=!C[e.w][e.k]},person),
   tgp:e=>act(`${C[e.w].n}, zakazivanje ${C[e.w].pz?'dozvoljeno':'pauzirano'}`,()=>{C[e.w].pz=!C[e.w].pz},person),
