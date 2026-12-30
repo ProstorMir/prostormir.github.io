@@ -6,6 +6,12 @@
 <title>Простор МИР</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#2A221C">
+<link rel="manifest" href="aplikacija.webmanifest">
+<link rel="icon" href="ikona-192.png">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Простор МИР">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#FBF9F5,#1a1512);--card:light-dark(#fff,#272019);--ink:light-dark(#1F1A16,#F5F1EA);--mut:light-dark(#6d675b,#b5ab9b);--soft:light-dark(#F0EAdf,#352c24);--busy:light-dark(#d5ccbd,#57493c);--acc:light-dark(#8d5624,#e0a56d);--on:light-dark(#fff,#1F1A16)}
@@ -58,6 +64,7 @@ section{margin-bottom:40px}section>h2{margin-bottom:14px}
 .wel{background:#2A221C center/cover;color:#fff;position:relative}.wel::before{content:"";position:absolute;inset:0;background:linear-gradient(#1f1a16aa,#1f1a1655 40%,#1f1a16dd)}.wel .wrap{position:relative;min-height:340px;padding-top:20px;padding-bottom:96px;display:flex;flex-direction:column;justify-content:space-between}.wel h1{font-size:clamp(48px,9vw,76px)}.wel p{font-size:18px}.wel button{background:#ffffff26;color:#fff;min-height:44px;padding:8px 16px;font-size:14px}
 .lift{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:-66px;margin-bottom:44px;position:relative}.lift .card{box-shadow:0 12px 34px #1f1a161f;display:flex;flex-direction:column}.lift .card>button:first-of-type{margin-top:auto}.lift h2{margin:4px 0 8px}.wm{color:var(--acc);font-weight:600;font-size:14px}.wn{display:flex;gap:18px;align-items:center;margin-bottom:18px}.wn .th{width:96px;height:96px;border-radius:22px;background:center/cover;flex:none}.lift .card>p+button,.lift .wide+.wide{margin-top:12px}.gh{background:#ffffff1c;color:#F5F1EA}.lift .stps{margin-bottom:0}.lift .wal .big{margin:2px 0 16px}
 @media(max-width:760px){.lift{grid-template-columns:1fr;gap:14px}.wel .wrap{min-height:290px}}
+.apl{display:flex;align-items:center;gap:16px;background:var(--soft);border-radius:26px;padding:16px 18px;flex-wrap:wrap}.apl img{border-radius:16px;flex:none}.apl>div:nth-child(2){flex:1 1 170px}.apl b{font-weight:600}.out+.out{margin-top:12px}
 .fr{width:100%;min-height:52px;border-radius:18px;background:none;color:var(--mut);font-weight:400;font-size:15px;display:flex;justify-content:space-between;align-items:center;padding:8px 16px}.fr span{color:var(--acc);font-weight:600}button.fr:hover{background:var(--soft)}
 .mon{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.mon>span{font-size:13px;color:var(--mut)}.mon button{background:none;padding:5px 0;min-height:68px;border-radius:14px;display:flex;flex-direction:column;align-items:center;line-height:1.25}.mon b{font-weight:500}.mon em{font-style:normal;font-size:13px;font-weight:600;letter-spacing:-.03em}.mon .has{background:var(--acc);color:var(--on)}.mon .has.pa{background:var(--soft);color:var(--mut)}.mon .t b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}.mon [aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 @media(max-width:380px){.evc{gap:8px;padding-left:12px}.evc .th{display:none}}
@@ -81,6 +88,6 @@ dialog{border:0;padding:0;background:var(--bg);color:var(--ink);width:100%;max-w
 <div id="toast" role="status" hidden></div>
 <script src="supabase.js"></script>
 <script src="config.js?2"></script>
-<script src="app.js?2"></script>
+<script src="app.js?5"></script>
 </body>
 </html>

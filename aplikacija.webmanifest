@@ -1,0 +1,17 @@
+{
+  "name": "Простор МИР",
+  "short_name": "Простор МИР",
+  "description": "Zakazivanje soba, kalendar i uplate",
+  "lang": "sr-Latn",
+  "id": "/platforma",
+  "start_url": "/platforma.html",
+  "scope": "/platforma",
+  "display": "standalone",
+  "background_color": "#F1E8D9",
+  "theme_color": "#2A221C",
+  "icons": [
+    {"src": "ikona-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "ikona-puna.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
